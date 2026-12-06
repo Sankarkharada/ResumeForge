@@ -1,81 +1,126 @@
-# ResumeForge
+# ResumeForge – Free Online Resume Builder
 
-A free, private, browser-based resume builder. Eight templates, a live A4 preview, a readiness checklist, and PDF export with selectable text. No backend, no account, no paid services.
+**Build professional, ATS-friendly resumes in minutes.**
 
-## Features
+ResumeForge is a free, browser-based resume builder that helps students, freshers, and professionals create polished resumes using customizable templates. It provides a live A4 preview, PDF export, resume customization, and automatic browser storage — without requiring an account or backend.
 
-- Dashboard: create, rename, duplicate, delete, import/export (JSON), completion progress, last-edited time
-- Editor: split view (form + live A4 preview); Edit/Preview toggle on small screens
-- Sections: personal info (+ optional photo), experience, education, projects, skills, certifications, achievements, languages, volunteer, publications, interests, custom sections
-- Eight templates sharing one data model: Modern Professional, ATS Classic, Minimalist, Corporate Executive, Creative Professional, Fresher / Student, Technical Resume, Elegant Professional
-- Customization: colour, font, font/heading size, line and section spacing, margins, drag-and-drop section order, hide/show sections, reset
-- Checklist: completeness percentage, per-item warnings and fixes, ATS Classic recommendation. It is a checklist, **not** an ATS score
-- Auto-save to localStorage, manual save (button or Ctrl/Cmd+S), demo resume on first run
-- Light and dark themes
+### 🌐 Live Demo
 
-## Quick start (Windows 10/11, macOS, Linux)
+https://resume-forge-sand.vercel.app/
 
-Requires [Node.js](https://nodejs.org) 18.18 or newer (check with `node -v`).
+### 📸 Overview
+
+Create, customize, preview, and export professional resumes directly from your browser.
+
+### ✨ Features
+
+- **8 Professional Templates** – Choose from Modern Professional, ATS Classic, Minimalist, Corporate Executive, Creative Professional, Fresher / Student, Technical Resume, and Elegant Professional.
+- **Live Resume Preview** – See changes instantly in an A4 resume layout.
+- **PDF Export** – Generate downloadable PDFs with selectable text.
+- **ATS Readiness Checklist** – Review important resume elements before exporting.
+- **Complete Resume Editor** – Manage personal details, education, experience, projects, skills, certifications, achievements, languages, and more.
+- **Design Customization** – Adjust colors, fonts, spacing, margins, and section order.
+- **Section Management** – Show, hide, and rearrange resume sections.
+- **Automatic Saving** – Resume data is saved in browser localStorage.
+- **Import / Export** – Back up and restore resume data using JSON.
+- **Light & Dark Mode** – Switch between appearance modes.
+- **No Account Required** – Start building immediately.
+- **No Backend Required** – Resume data stays in the browser.
+
+### 🛠️ Tech Stack
+
+- React
+- TypeScript / JavaScript
+- Vite
+- HTML5
+- CSS3
+- Browser Local Storage
+- PDF generation libraries
+
+### 🚀 Getting Started
+
+Follow these steps to run ResumeForge locally.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Sankarkharada/ResumeForge.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd ResumeForge
+```
+
+**3. Install dependencies**
 
 ```bash
 npm install
+```
+
+**4. Start the development server**
+
+```bash
 npm run dev
 ```
 
-Open the localhost address printed in the terminal (usually http://localhost:5173).
+Open the local URL displayed in your terminal, usually:
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm test` | Run unit tests (Vitest) |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format with Prettier |
-
-`npm install` creates `package-lock.json`. Commit it so deployments install identical versions.
-
-## How it works
-
-Templates are built once in `src/templates/engine.jsx` from four primitives (view, text, link, image). `src/preview/htmlPrimitives.jsx` draws them as HTML for the live preview; `src/pdf/pdfPrimitives.jsx` maps the same primitives to `@react-pdf/renderer` for export. Both outputs use the same blocks and the same page-break rule, which is why the preview and the PDF match.
-
-```
-src/
-  components/ ui, common, layout, dashboard, editor
-  data/       templates, field configs, zod schemas, defaults, demo resume
-  hooks/      useLocalStorage, useAutoSave, useMediaQuery, ...
-  pages/      Landing, Dashboard, Templates, ResumeEditor, NotFound
-  pdf/        react-pdf document + primitives (lazy-loaded)
-  preview/    HTML primitives, paginated preview, thumbnails
-  store/      zustand stores (resumes, theme), persisted to localStorage
-  templates/  layout engine shared by preview and PDF
-  utils/      ats checker, validator, pagination, pdf generator, ...
+```text
+http://localhost:5173/
 ```
 
-## Known limitations
+### 🧪 Testing
 
-- PDFs use the built-in Helvetica, Times and Courier fonts so text stays selectable with no font downloads. These cover Western European characters only. Other scripts (for example Devanagari or Telugu) are replaced with `?` in the PDF.
-- **Print resume** opens the generated PDF in a new tab; press Ctrl+P there. Allow pop-ups for the site.
-- Data lives in this browser only. Clearing site data deletes resumes; use **Export JSON** for backups.
-- Layouts are single-column (with a header band, chips, or timeline styling). There are no side-column layouts, which keeps pagination and the PDF exact.
+Run the automated test suite:
 
-## Deploy to Vercel (free)
+```bash
+npm test
+```
 
-1. Create a GitHub repository and push:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/resumeforge.git
-   git push -u origin main
-   ```
-2. Go to https://vercel.com, sign in with GitHub, choose **Add New > Project**, and import the repository.
-3. Settings (auto-detected from `vercel.json`): Framework **Vite**, Install `npm install`, Build `npm run build`, Output `dist`. No environment variables are needed.
-4. Click **Deploy**. `vercel.json` rewrites all routes to `index.html`, so refreshing `/dashboard` or `/editor/...` works.
+**Current test results:**
+- 6 test files passed
+- 50 tests passed
+- 0 failed
 
-Netlify also works: build `npm run build`, publish `dist`, and add a `public/_redirects` file containing `/*  /index.html  200`.
+### 📦 Production Build
 
-## License
+Generate an optimized production build:
 
-MIT
+```bash
+npm run build
+```
+
+The production files are generated inside the `dist/` directory.
+
+### 🌍 Deployment
+
+ResumeForge is deployed using Vercel.
+
+Live application: https://resume-forge-sand.vercel.app/
+
+### 🔒 Data & Privacy
+
+- Resume information is stored locally in the browser using localStorage.
+- No backend database is required.
+- No account registration is needed.
+- Export your resume data as JSON to maintain a backup.
+- Clearing browser site data may delete locally saved resumes.
+
+### ⚠️ Current Limitations
+
+- Resume layouts are currently single-column.
+- Built-in PDF fonts support Western European characters; Telugu and Devanagari characters may not render correctly.
+- The ATS readiness checklist is a guidance tool, not a guarantee of ATS compatibility or a real ATS score.
+
+### 👨‍💻 Author
+
+**Sankar Kharada**
+
+- GitHub: https://github.com/Sankarkharada
+- LinkedIn: Add your LinkedIn profile URL
+
+### ⭐ Support
+
+If you find ResumeForge useful, consider giving the repository a star on GitHub!
