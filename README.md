@@ -119,7 +119,7 @@ Live application: https://resume-forge-sand.vercel.app/
 **Sankar Kharada**
 
 - GitHub: https://github.com/Sankarkharada
-- LinkedIn: Add your LinkedIn profile URL
+- LinkedIn: https://www.linkedin.com/in/sankar-kharada-83895b2a8/
 
 ### ⭐ Support
 
